@@ -96,7 +96,7 @@ export function AboutRatingsContent({ examples }: { examples: ReturnType<typeof 
           These tables list attributes excluded from the ratings. Some have the same value for every player at a position. RBs, WRs, and TEs share a group because each can play the other two positions.
         </p>
         <p>
-          If you want to learn more about attributes and how they affect player performance, I highly recommend <AboutLink href="http://www.gamefaqs.com/nes/587686-tecmo-super-bowl/faqs/44195" className="font-bold"> this guide</AboutLink>.
+          If you want to learn more about attributes and how they affect player performance, I highly recommend <AboutLink href="https://gamefaqs.gamespot.com/nes/587686-tecmo-super-bowl/faqs/44195" className="font-bold"> this guide</AboutLink>.
         </p>
 
         <h3>QB</h3>

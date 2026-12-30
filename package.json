@@ -43,7 +43,7 @@
     "@radix-ui/react-tabs": "^1.1.13",
     "@radix-ui/react-tooltip": "^1.2.8",
     "lucide-react": "^1.77.0",
-    "next": "16.2.6",
+    "next": "16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -55,13 +55,13 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.2.6",
-    "serve": "^14.2.5",
+    "eslint-config-next": "16.5.3",
+    "serve": "^14.2.8",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.9.3",
-    "vite": "8.0.11",
-    "vitest": "^4.1.5",
-    "wrangler": "^4.129.0",
+    "vite": "8.4.6",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0",
     "z3-solver": "^5.4.1"
   },
   "pnpm": {
@@ -72,9 +72,12 @@
       "workerd"
     ],
     "overrides": {
-      "minimatch@3.1.5>brace-expansion": "1.1.14",
-      "next>postcss": "8.5.14",
-      "vite": "8.0.11"
+      "@tailwindcss/typography>postcss-selector-parser": "^6.1.6",
+      "brace-expansion@1": "^1.1.22",
+      "cross-spawn@7": "^7.1.2",
+      "js-yaml@4": "^4.3.3",
+      "postcss": "8.5.35",
+      "source-map-js@1": "^1.3.0"
     }
   }
 }
