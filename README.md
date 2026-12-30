@@ -4,7 +4,7 @@
 
 ## Run locally
 
-Use Node.js 24 and pnpm 10. Run `pnpm install`, then `pnpm dev`.
+Use the Node.js version in `.nvmrc` and pnpm 10. With nvm, run `nvm install` from the repository root. Then run `pnpm install --frozen-lockfile` and `pnpm dev`.
 
 ## Edit a roster
 
