@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -26,6 +27,23 @@ for (const slug of TEAM_SLUGS) {
   socialTitles.set(`/teams/${slug}/`, roster.full_name);
 }
 for (const { slug, title } of POSITION_PAGES) socialTitles.set(`/players/${slug}/`, title);
+
+test("the built site authorizes each page's own inline scripts, including error pages", async ({ page }) => {
+  const files = [...routes.map(route => route.slice(1) + "index.html"), "404.html", "404/index.html", "_not-found/index.html"];
+  for (const file of files) {
+    const { policy, scripts } = await page.evaluate(html => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const meta = doc.head.querySelector<HTMLMetaElement>('meta[http-equiv="Content-Security-Policy" i]');
+      return {
+        policy: meta?.content,
+        scripts: Array.from(doc.querySelectorAll("script:not([src])"), script => script.textContent),
+      };
+    }, readFileSync(resolve(output, file), "utf8"));
+    const hashes = scripts.map(body => `'sha256-${createHash("sha256").update(body).digest("base64")}'`);
+    expect(hashes.length, file).toBeGreaterThan(0);
+    expect(policy?.match(/'sha256-[^']+'/g), file).toEqual([...new Set(hashes)]);
+  }
+});
 
 test("public HTML, canonical URLs, Open Graph tags, sitemap and internal links agree", async ({ page, request }) => {
   const files = readdirSync(output, { recursive: true, withFileTypes: true })

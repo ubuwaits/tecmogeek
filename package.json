@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/secure-export.mts",
     "deploy": "pnpm run build && wrangler deploy --profile personal",
     "deploy:check": "pnpm run build && wrangler deploy --dry-run",
     "rebuild:all": "node scripts/rebuild/run.mjs all",
@@ -56,6 +56,7 @@
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.5.3",
+    "parse5": "^8.1.1",
     "serve": "^14.2.8",
     "tailwindcss": "^4.2.4",
     "typescript": "^5.9.3",

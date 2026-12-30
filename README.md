@@ -23,4 +23,6 @@ Edit `data/<team>.json` and preserve the player order. Team pages group players 
 
 ## Deploy
 
-Run `pnpm build` to export the site to `out/`. To publish to Cloudflare, run `pnpm deploy` with the `personal` Wrangler profile authenticated. The deploy command includes the build.
+Run `pnpm build` to export the site to `out/`. The build adds a Content Security Policy with hashes of each page’s inline scripts after Next.js finishes. Cloudflare applies the shared headers from `public/_headers` and injects its Web Analytics beacon. Only versioned files under `/_next/static/` use a one-year immutable cache.
+
+Pushes to `master` deploy through Cloudflare Workers Builds. To publish manually, run `pnpm deploy` with the `personal` Wrangler profile authenticated. The deploy command includes the build.

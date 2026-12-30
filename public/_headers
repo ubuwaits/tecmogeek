@@ -1,5 +1,9 @@
+# Each exported page adds its own script hashes. Framing restrictions must be sent over HTTP.
 /*
   Content-Security-Policy: base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; script-src-attr 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
